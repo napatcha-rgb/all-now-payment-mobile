@@ -24,13 +24,14 @@ class PaymentRepository @Inject constructor(
     suspend fun createPayment(
         orderId: String,
         amountSatang: Long,
+        merchantCode: String = DEFAULT_MERCHANT_CODE,
         idempotencyKey: String = UUID.randomUUID().toString(),
     ): PaymentResponse {
         try {
             return api.createPayment(
                 idempotencyKey = idempotencyKey,
+                merchantCode = merchantCode,
                 body = CreatePaymentRequest(
-                    merchantId = "51ea11ee-31f0-4858-8d8e-e5f48da94d98",
                     orderId = orderId,
                     amountSatang = amountSatang,
                 ),
@@ -57,4 +58,8 @@ class PaymentRepository @Inject constructor(
     suspend fun cancelPayment(id: String): PaymentStatusResponse = api.cancelPayment(id)
 
     suspend fun simulatePaid(id: String): SimulatePaidResponse = api.simulatePaid(id)
+
+    private companion object {
+        const val DEFAULT_MERCHANT_CODE = "BANGSAN"
+    }
 }

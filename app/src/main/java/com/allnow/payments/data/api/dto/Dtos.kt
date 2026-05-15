@@ -4,7 +4,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class CreatePaymentRequest(
-    var merchantId: String,
     val orderId: String,
     val amountSatang: Long,
 )

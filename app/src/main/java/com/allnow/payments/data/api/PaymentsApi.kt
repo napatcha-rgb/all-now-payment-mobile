@@ -15,6 +15,7 @@ interface PaymentsApi {
     @POST("v1/payments")
     suspend fun createPayment(
         @Header("Idempotency-Key") idempotencyKey: String,
+        @Header("x-merchant-code") merchantCode: String,
         @Body body: CreatePaymentRequest,
     ): PaymentResponse
 
