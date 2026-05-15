@@ -139,7 +139,7 @@ private fun AwaitingView(
         }
 
         Text(
-            "เปิดแอป TrueMoney แล้วสแกน QR นี้",
+            "เปิดแอปธนาคาร แล้วสแกน QR นี้",
             style = MaterialTheme.typography.bodyMedium,
         )
 

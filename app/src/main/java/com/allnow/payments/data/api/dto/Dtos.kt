@@ -32,6 +32,12 @@ data class PaymentStatusResponse(
 data class ErrorResponse(
     val error: String,
     val message: String? = null,
+    val details: ErrorDetails? = null,
+)
+
+@Serializable
+data class ErrorDetails(
+    val paymentId: String? = null,
 )
 
 @Serializable

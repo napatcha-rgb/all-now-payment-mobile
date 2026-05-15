@@ -3,6 +3,7 @@ package com.allnow.payments.ui.checkout
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.allnow.payments.data.repository.PaymentRepository
+import com.allnow.payments.data.repository.PendingPaymentExistsException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,7 +55,11 @@ class CheckoutViewModel @Inject constructor(
                 _state.update { it.copy(isLoading = false) }
                 onCreated(resp.paymentId)
             }.onFailure { e ->
-                _state.update { it.copy(isLoading = false, error = e.message ?: "เกิดข้อผิดพลาด") }
+                _state.update { it.copy(isLoading = false) }
+                when (e) {
+                    is PendingPaymentExistsException -> onCreated(e.paymentId)
+                    else -> _state.update { it.copy(error = e.message ?: "เกิดข้อผิดพลาด") }
+                }
             }
         }
     }
